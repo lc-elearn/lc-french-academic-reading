@@ -54,13 +54,21 @@ const LIST_CLASSES = [
   '@3xl:flex',
 ].join(' ');
 
-/** A folder tab; the active one joins the panel by covering the list's rule. */
+/** A folder tab; the active one joins the panel by covering the list's rule: `-mb-0.5`
+ *  pulls it 2px down over the rule and `bg-card` paints the rule out.
+ *  The active tab has NO bottom border (template issue 156). A 2px bottom border met each
+ *  side at a mitre, splitting the sides' bottom 2px diagonally, which left a notch where
+ *  the left side runs on into the panel's left border and where the right side meets the
+ *  rule; a transparent border is mitred the same way. The 2px goes back as padding, so
+ *  the height does not change. With no width left to re-colour, the old `dark:` restating
+ *  of the bottom colour has gone; `dark:data-active:border-primary` stays to override
+ *  shadcn's `dark:…:border-input` (e2e/tab-set.spec.ts checks both themes). */
 const TRIGGER_CLASSES = [
   'h-auto flex-none cursor-pointer rounded-t-lg rounded-b-none border-2 border-transparent',
   'px-5 py-3',
   'text-center text-base font-normal whitespace-normal text-foreground dark:text-foreground',
-  'hover:bg-card data-active:-mb-0.5 data-active:border-primary data-active:border-b-card',
-  'data-active:bg-card data-active:font-semibold',
+  'hover:bg-card data-active:-mb-0.5 data-active:border-primary data-active:border-b-0',
+  'data-active:pb-[calc(var(--spacing)*3+2px)] data-active:bg-card data-active:font-semibold',
   'dark:data-active:border-primary dark:data-active:bg-card',
   'group-data-[variant=default]/tabs-list:data-active:shadow-none focus-visible:ring-0',
   FOCUS_OUTLINE,

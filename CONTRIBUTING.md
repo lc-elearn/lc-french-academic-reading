@@ -172,7 +172,9 @@ banner already carries the LO title as the page's `<h1>`. Add `"alt"` only when 
 says something the title does not, and never write `"alt": ""`, which the schema rejects.
 The title is printed straight onto the art in one dark ink, in both themes, so **keep
 the art's top-left corner light and calm** behind the title. Dark art there fails
-contrast. Omit `hero` entirely and the banner renders as a plain brand-coloured band.
+contrast. When the art cannot keep that corner light (a night scene, or a busy picture that
+phones crop to its centre), add `"titleBackdrop": true` to `hero`: a light scrim fades down
+behind the title so it reads over any art. Omit `hero` entirely and the banner renders as a plain brand-coloured band.
 `lo-00-example` points at `images/lo-00-example/hero.svg`.
 
 ### Course order has one source: the folder ordinal
@@ -281,15 +283,82 @@ two exercises.
   engines must write it.
 - A tab shows an instruction box of its own only when its `exercise.json` writes
   `content.instructions`. Otherwise the tab has no box.
+- An exercise's own `content.instructions`, outside a tab, and a set's `instructions`
+  over tabs of one engine are followed by that engine's button sentence (what Check,
+  Reset and Show answers do, with their icons). To write that sentence yourself, name a
+  button in bold, for example `Select **Check** when you are done.`; the box then shows
+  your text alone. `""` still hides the box. `**Listen**` and `**Play**` in bold show a
+  small speaker beside the word.
+- Lesson text can name the same controls with `<strong>`: `<strong>Semantic</strong>`,
+  `<strong>Alphabetical</strong>`, `<strong>Hide Russian</strong>`, `<strong>Check</strong>`,
+  `<strong>Listen</strong>` and so on show the control's icon before the word. The list
+  is in `src/components/shell/control-glyphs.ts`; other bold text is unchanged.
 - Each tab keeps its own Check, Reset, Show answers and score. Answers stay when a
   learner switches tabs and back.
 - `media` is the tabs block's (image, audio, transcript), except that audio may come
-  without a transcript: the exercise's own lines are the text.
+  without a transcript: the exercise's own lines are the text. A picture in a tab always
+  describes itself: its `alt` may not be `""`, even on a portrait.
 - Each exercise is used once per lesson: in one section list or in one tab, never twice.
 - Any engine works in a tab; the exercise showcase (`DEBUG=1` builds) proves each one.
 - A misspelt key fails the build rather than being ignored.
 
 Design: [`docs/specs/2026-11-11-tab-exercises-design.md`](docs/specs/2026-11-11-tab-exercises-design.md).
+
+### Vocabulary block (word bank)
+
+A lesson's words and phrases, each written and recorded once, shown two ways: **Semantic**
+(by topic, in the order written) and **Alphabetical** (A to Z in the course language; a
+second press reverses it). `lo-00-example` has one in its Vocabulary section
+(`blocks/02-vocabulary/`).
+
+```json
+{
+  "type": "vocabulary",
+  "title": "Vocabulary",
+  "options": { "selfTest": true, "letterHeadings": true },
+  "content": {
+    "topics": [{ "id": "marriage", "heading": "Marriage" }, { "id": "attitudes" }],
+    "items": [
+      { "term": "брак", "gloss": "marriage", "audio": "…", "topic": "marriage" },
+      {
+        "term": "гражда́нский брак",
+        "gloss": "civil partnership",
+        "audio": "…",
+        "topic": "marriage",
+        "only": "topics"
+      },
+      { "term": "гражда́нский", "gloss": "civil", "audio": "…", "only": "alphabetical" },
+      { "term": "развод", "gloss": "divorce", "audio": "…", "topic": "attitudes" }
+    ]
+  }
+}
+```
+
+- `term` is the course language, `gloss` English, `audio` an optional recording of the term.
+- `only` keeps an entry to one view: `"topics"` (a phrase that belongs with its topic) or
+  `"alphabetical"` (a headword for the A–Z list). Without it, the entry shows in both.
+- `topics` (optional) groups the Semantic view, in the order listed; each entry shown
+  there names its group with `topic`; a word taught under two topics lists both
+  (`"topic": ["work", "unemployment"]`), shows under each, and shows once in A–Z. A topic without a `heading` shows as a line
+  (except the first, which shows nothing above it).
+- `options.letterHeadings` puts a letter over each run of the A–Z list. Which letters
+  share one (Russian ё with е, Spanish ñ on its own) is the course language's own
+  alphabetical order, not a rule of ours; a heading shows the base letter where the
+  language treats a marked letter as the same (German Ä under A) and keeps the mark where
+  it does not (Spanish Ñ, Russian Й).
+- `options.selfTest` adds `Hide {language}` and **Hide English**: one side of every
+  entry is replaced by a Reveal button. Both options are off by default.
+- The build fails, naming the entry, on: a `topic` not in `topics`; with `topics`, an
+  entry in the Semantic view with no `topic`; a topic nothing uses; `topic` with
+  `"only": "alphabetical"`; a topic listed twice in one entry; an empty `topic` list; in a word bank (one with
+  `topics` or `only`), the same `term` twice (a plain `items` list may repeat one); an `only` value other than
+  `"topics"` or `"alphabetical"`; a topic `id` declared twice; an empty `topics`; an
+  unknown key in `options`, on an entry or in a topic.
+- `labels` renames the buttons for one block, e.g.
+  `"labels": { "vocabularySemantic": "By topic" }`; the keys are in
+  `src/config/ui-strings.ts`.
+
+Design: [`docs/specs/2026-11-12-vocabulary-word-bank-design.md`](docs/specs/2026-11-12-vocabulary-word-bank-design.md).
 
 ### Sources block
 
@@ -337,6 +406,53 @@ has one in its last section, Sources (`blocks/08-sources/`).
 Plan and decisions:
 [`docs/process/2026-10-12-sources-block-plan.md`](docs/process/2026-10-12-sources-block-plan.md).
 
+### Listen-along list
+
+One recording and a list of what it says, row by row: an alphabet, numbers, a word
+list. While the recording plays, the row being heard is lit. A click anywhere on a row,
+or on its speaker, moves the player to that row and plays on from there to the end. A
+list of 8 rows or more sits in two columns on a wide screen (first half, second half)
+and one on a phone. Add it as a `blocks/NN-listen-along/block.json` folder, or inside a
+tab as `listenAlong` (below).
+
+```json
+{
+  "type": "listen-along",
+  "presentation": "plain",
+  "content": {
+    "instructions": "Listen to the letter names. Click a letter to hear it again.",
+    "audio": { "src": "audio/lo-01-…/alphabet.mp3", "label": "Listen to the alphabet" },
+    "caption": "The German alphabet",
+    "headings": ["Letter", "Name"],
+    "rows": [
+      { "cells": ["A", "ah"], "start": 0.4 },
+      { "cells": ["B", "beh"], "start": 2.1 }
+    ],
+    "end": 51.8
+  }
+}
+```
+
+- `start` is the second in the recording where the row begins. The learner never sees
+  it. Each start must be later than the one before; a row ends where the next begins.
+- `end` (optional) is where the last row ends. Use it when the recording goes on after
+  the list (a name spelled aloud after the alphabet): that part lights no row. Without
+  it the last row runs to the end of the file.
+- `cells`: one to four plain-text cells per row, the same number on every row, and one
+  per heading when there are `headings`. The first cell heads its row for a screen
+  reader. `headings` are optional; `caption` and the player's `label` are required.
+- **In a tab:** put the same object, without `instructions`, under the tab's
+  `listenAlong`. It shows after the tab's `media` and before its `text`.
+- **Finding the starts:** play the file in any player that shows seconds, and write
+  down where each row begins, a little before its sound. A helper that proposes them
+  from the pauses is planned.
+- The speaker's name is the UI string `listenAlongRow` (`Play: {row}`), which a block's
+  `labels` can reword.
+
+Spec and plan:
+[`docs/specs/2026-11-20-listen-along-design.md`](docs/specs/2026-11-20-listen-along-design.md),
+[`docs/process/2026-11-20-listen-along-plan.md`](docs/process/2026-11-20-listen-along-plan.md).
+
 ### Exercise options
 
 Any `exercise.json` may add an `options` object beside `content`. Every exercise type
@@ -351,21 +467,48 @@ are refused on any other exercise.
 "options": { "shuffle": true, "showAnswersAfter": 2 }
 ```
 
-| Field              | Type             | Default   | Effect                                                      |
-| ------------------ | ---------------- | --------- | ----------------------------------------------------------- |
-| `shuffle`          | boolean          | `false`   | Randomise the order of the choices; Reset re-shuffles.      |
-| `sampleSize`       | positive integer | show all  | Show a random N of the items.                               |
-| `allowShowAnswers` | boolean          | `true`    | `false` removes the Show answers control entirely (a game). |
-| `showAnswersAfter` | integer ≥ 1      | see below | Failed tries before Show answers appears.                   |
-| `caseSensitive`    | boolean          | `false`   | Typed answers only: capitals count. Accents always count.   |
+| Field              | Type             | Default   | Effect                                                             |
+| ------------------ | ---------------- | --------- | ------------------------------------------------------------------ |
+| `shuffle`          | boolean          | `false`   | Randomise the order of the choices (see below); Reset re-shuffles. |
+| `sampleSize`       | positive integer | show all  | Show N of the items: a random N with `shuffle`, else the first N.  |
+| `allowShowAnswers` | boolean          | `true`    | `false` removes the Show answers control entirely (a game).        |
+| `showAnswersAfter` | integer ≥ 1      | see below | Failed tries before Show answers appears.                          |
+| `caseSensitive`    | boolean          | `false`   | Typed answers only: capitals count. Accents always count.          |
 
 A failed try is a Check with anything wrong, a missed pair in memory-match, or a wrong
 click in word-spot. `showAnswersAfter` defaults to 1, or 2 for word-order,
 phrase-reorder, drag-fill-gaps and memory-match. Show answers only ever appears while
-something is still wrong. Each type's `content` shape is its
+something is still wrong.
+
+In select and inline-choice, `shuffle` reorders the sentences as well as the options inside
+each blank, so `"shuffle": true, "sampleSize": 10` gives the learner a random 10 of the
+sentences in a random order, and a new 10 on Reset. Use it only when each sentence stands
+on its own; without `shuffle` the sentences keep their written order and `sampleSize` takes
+the first N. Radio-quiz shuffles the options of each question but keeps its questions in
+order.
+
+Each type's `content` shape is its
 `src/exercises/<type>/<type>-schema.ts`, with a working example in `<type>.fixture.ts`.
 Design: [`docs/specs/2026-06-19-exercise-engines-design.md`](docs/specs/2026-06-19-exercise-engines-design.md)
 §5–6; the schema is `ExerciseOptionsSchema` in `src/config/lo-schema.ts`.
+
+### A note after a wrong answer
+
+A radio-quiz question and an inline-choice sentence may carry an `explanation`: a short
+note, such as a grammar hint, shown under that item only after Check has marked it wrong.
+It is hidden before Check, when the item is right, once the learner changes the answer,
+and after Show answers. Write it in the language the course is taught in, not the one
+being learnt: a screen reader reads it in the page's voice.
+
+```json
+{
+  "text": "Мой друг женился [мою сестру|с моей сестрой|*на моей сестре].",
+  "explanation": "на + Prep"
+}
+```
+
+Prefer it to a numbered hint list in `footnote`: the note stays beside its sentence when
+`shuffle` and `sampleSize` change which sentences show and in what order.
 
 ### More than one right answer
 
@@ -632,11 +775,14 @@ course loses track of which template commits it has
 > registered in `SHOWCASE_FIXTURES` (`src/showcase/fixtures.ts`; guard e fails without
 > it), and the key needs its copy in `EXERCISE_INSTRUCTIONS`
 > (`src/exercises/lib/instructions.ts`; the build does not compile without it). See a recent engine
-> (`src/exercises/reading/`) as the reference shape.
+> (`src/exercises/reading/`) as the reference shape. An engine whose rows each carry a clip
+> plays it from anywhere on the row with `src/audio/row-clip.ts` (`docs/STYLE.md`, "A row
+> with its own clip").
 
 **Claude skills.** The recurring jobs (a lesson, an engine, a block type, the theme, a
 template sync, the check before a pull request, a build for upload, a level check
-against the CULP syllabi in [`docs/culp-syllabi/`](docs/culp-syllabi/README.md)) have
+against the CULP syllabi in [`docs/culp-syllabi/`](docs/culp-syllabi/README.md), the
+maintainer's read-only status report across the course repos) have
 recipes in [`.claude/skills/`](.claude/skills/), with a reviewer in
 [`.claude/agents/lc-reviewer.md`](.claude/agents/lc-reviewer.md). The code recipes start
 from a failing test. In a course repo they file a **Template request** issue on the
