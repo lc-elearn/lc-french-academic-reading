@@ -1,9 +1,8 @@
 {
-  "courseTitle": "Cambridge Spanish — Level 1",
-  "languageCode": "es",
+  "courseTitle": "French Academic Reading",
+  "languageCode": "fr",
   "landingCopy": {
-    "heading": "Bienvenido",
-    "subheading": "Start your Spanish journey"
+    "heading": "French Academic Reading"
   },
   "logo": "logo.svg",
   "favicon": "favicon.svg"
