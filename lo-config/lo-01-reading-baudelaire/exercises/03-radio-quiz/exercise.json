@@ -1,0 +1,56 @@
+{
+  "type": "radio-quiz",
+  "title": "Comprehension: Le Flacon",
+  "content": {
+    "questions": [
+      {
+        "prompt": "What can some strong perfumes do?",
+        "options": [
+          "*They seep through any glass bottle or vial.",
+          "They lose their potency.",
+          "They evaporate away."
+        ],
+        "explanation": "Look again at: “II est de forts parfums pour qui toute matière / Est poreuse. On dirait qu'ils pénètrent le verre.”"
+      },
+      {
+        "prompt": "Sometimes when one finds an old flask one discovers:",
+        "options": [
+          "A familiar smell from childhood.",
+          "*A soul returning as the smell gushes out.",
+          "A memory that haunts one."
+        ],
+        "explanation": "Look again at: “Parfois on trouve un vieux flacon qui se souvient, / D'où jaillit toute vive une âme qui revient.”"
+      },
+      {
+        "prompt": "The smell coming out of the bottle is compared, firstly to a:",
+        "options": [
+          "Multi-coloured thread and then a thick liquid.",
+          "*Fluttering creature that has been cocooned and then to Lazarus coming out of his shroud.",
+          "Fluttering butterfly and then a vampire."
+        ],
+        "explanation": "Look again at: “II la terrasse au bord d'un gouffre séculaire, … D'un vieil amour ranci, charmant et sépulcral.”"
+      },
+      {
+        "prompt": "The speaker then projects forward, describing himself as:",
+        "options": [
+          "In a tomb, a sickly poisoned creature.",
+          "Dead and buried but beautiful and lasting.",
+          "*Forgotten, decrepit, dusty, cracked, rejected, filthy and slimy."
+        ],
+        "explanation": "Look again at: “Ainsi, quand je serai perdu dans la mémoire … Décrépit, poudreux, sale, abject, visqueux, fêlé,”"
+      },
+      {
+        "prompt": "What role does he see himself as having?",
+        "options": [
+          "*He will be like the bottle containing the essence of his poisonous beloved.",
+          "He will be the vessel containing his own misery.",
+          "He will be the coffin for his own corpse."
+        ],
+        "explanation": "Look again at: “Je serai ton cercueil, aimable pestilence! … Qui me ronge, ô la vie et la mort de mon coeur!”"
+      }
+    ]
+  },
+  "options": {
+    "shuffle": true
+  }
+}

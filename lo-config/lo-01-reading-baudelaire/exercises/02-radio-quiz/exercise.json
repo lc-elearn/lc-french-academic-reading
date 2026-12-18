@@ -1,0 +1,62 @@
+{
+  "type": "radio-quiz",
+  "title": "Comprehension: Une Charogne",
+  "content": {
+    "questions": [
+      {
+        "prompt": "How does the poem begin, with the speaker addressing his beloved to recall a summer’s day they spent together?",
+        "options": [
+          "*Like a love poem",
+          "Like a solemn reflection on the speaker’s world",
+          "Like a fairytale"
+        ],
+        "explanation": "Look again at: “Rappelez-vous l'objet que nous vîmes, mon âme, / Ce beau matin d'été si doux:”"
+      },
+      {
+        "prompt": "What did they see on the gravel strewn bed?",
+        "options": ["A wagon", "*A carcass", "A ghost"],
+        "explanation": "Look again at: “Au détour d'un sentier une charogne infâme / Sur un lit semé de cailloux”"
+      },
+      {
+        "prompt": "What was the sun doing?",
+        "options": [
+          "*Shining on the rottenness, cooking it",
+          "Shining on the couple",
+          "Blinding the view"
+        ],
+        "explanation": "Look again at: “Le soleil rayonnait sur cette pourriture, / Comme afin de la cuire à point,”"
+      },
+      {
+        "prompt": "The stench was so bad, what nearly happened?",
+        "options": [
+          "*The interlocutor nearly fainted",
+          "The speaker nearly fainted",
+          "The speaker lost his appetite"
+        ],
+        "explanation": "Look again at: “La puanteur était si forte, que sur l'herbe / Vous crûtes vous évanouir.”"
+      },
+      {
+        "prompt": "The movement on the rags with the flies and the thick liquid make:",
+        "options": [
+          "It looks like the body is dancing",
+          "It looks like a sea with waves",
+          "*It looks like the body is alive and is multiplying"
+        ],
+        "explanation": "Look again at: “Les mouches bourdonnaient sur ce ventre putride, … Vivait en se multipliant.”"
+      },
+      {
+        "prompt": "What is spying on the scene?",
+        "options": ["An artist", "*A dog", "Another woman"],
+        "explanation": "Look again at: “Derrière les rochers une chienne inquiète … Le morceau qu'elle avait lâché.”"
+      },
+      {
+        "prompt": "What will the woman be like one day, according to the speaker?",
+        "options": ["*Like this putrid thing", "An angel", "A queen"],
+        "explanation": "Look again at: “— Et pourtant vous serez semblable à cette ordure, … Moisir parmi les ossements.”"
+      }
+    ]
+  },
+  "options": {
+    "shuffle": true
+  }
+}
