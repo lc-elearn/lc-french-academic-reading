@@ -1,0 +1,109 @@
+{
+  "title": "Learning Object: Reading Baudelaire",
+  "description": "This learning object is intended for students who want to improve their reading skills in general or want to explore French poetry.",
+  "sections": [
+    {
+      "id": "introduction",
+      "label": "Introduction",
+      "blocks": ["00-intro"]
+    },
+    {
+      "id": "background",
+      "label": "Background",
+      "blocks": ["01-prose", "02-prose", "03-intro"]
+    },
+    {
+      "id": "au-lecteur",
+      "label": "Au lecteur",
+      "blocks": ["04-prose"],
+      "exercises": ["01-radio-quiz"]
+    },
+    {
+      "id": "une-charogne",
+      "label": "Une Charogne",
+      "blocks": ["05-prose"],
+      "exercises": ["02-radio-quiz"]
+    },
+    {
+      "id": "le-flacon",
+      "label": "Le Flacon",
+      "blocks": ["06-prose"],
+      "exercises": ["03-radio-quiz"]
+    },
+    {
+      "id": "extension",
+      "label": "Extension",
+      "blocks": ["07-prose"]
+    },
+    {
+      "id": "sources",
+      "label": "Sources",
+      "blocks": ["08-sources"]
+    }
+  ],
+  "modals": [
+    "au-lecteur-note-1",
+    "au-lecteur-note-2",
+    "au-lecteur-note-3",
+    "au-lecteur-note-4",
+    "au-lecteur-note-5",
+    "au-lecteur-note-6",
+    "au-lecteur-note-7",
+    "au-lecteur-note-8",
+    "au-lecteur-note-9",
+    "au-lecteur-note-10",
+    "au-lecteur-note-11",
+    "au-lecteur-note-12",
+    "au-lecteur-note-13",
+    "au-lecteur-note-14",
+    "au-lecteur-note-15",
+    "au-lecteur-note-16",
+    "une-charogne-note-1",
+    "une-charogne-note-2",
+    "une-charogne-note-3",
+    "une-charogne-note-4",
+    "une-charogne-note-5",
+    "une-charogne-note-6",
+    "une-charogne-note-7",
+    "une-charogne-note-8",
+    "une-charogne-note-9",
+    "une-charogne-note-10",
+    "une-charogne-note-11",
+    "une-charogne-note-12",
+    "le-flacon-note-1",
+    "le-flacon-note-2",
+    "le-flacon-note-3",
+    "le-flacon-note-4",
+    "le-flacon-note-5",
+    "le-flacon-note-6",
+    "le-flacon-note-7",
+    "le-flacon-note-8",
+    "le-flacon-note-9",
+    "le-flacon-note-10",
+    "le-flacon-note-11",
+    "le-flacon-note-12",
+    "credits"
+  ],
+  "hovers": [
+    "la-lesine",
+    "bourbeux",
+    "satan-trismegiste",
+    "catin",
+    "fourmillant",
+    "helminthes",
+    "brode",
+    "glapissant",
+    "un-baillement",
+    "le-houka",
+    "cailloux",
+    "haillons",
+    "le-van",
+    "une-ebauche",
+    "rechigne",
+    "flacon",
+    "jaillit",
+    "son-suaire",
+    "ranci"
+  ],
+  "credits": "credits"
+}
