@@ -1,0 +1,47 @@
+{
+  "type": "sources",
+  "presentation": "plain",
+  "content": {
+    "groups": [
+      {
+        "heading": "Texts",
+        "items": [
+          {
+            "kind": "web",
+            "citation": "<em>Au lecteur</em>: Les Fleurs du mal, par Charles Baudelaire. Paris, Poulet-Malassis et de Broise, 1857. <a href=\"http://fleursdumal.org/poem/099\">http://fleursdumal.org/poem/099</a>"
+          },
+          {
+            "kind": "web",
+            "citation": "<em>Une Charogne</em>: Les Fleurs du mal, par Charles Baudelaire. Paris, Poulet-Malassis et de Broise, 1857. <a href=\"http://fleursdumal.org/poem/126\">http://fleursdumal.org/poem/126</a>"
+          },
+          {
+            "kind": "web",
+            "citation": "<em>Le Flacon</em>: Les Fleurs du mal, par Charles Baudelaire. Paris, Poulet-Malassis et de Broise, 1857. <a href=\"http://fleursdumal.org/poem/143\">http://fleursdumal.org/poem/143</a>"
+          }
+        ]
+      },
+      {
+        "heading": "Translations",
+        "items": [
+          {
+            "kind": "print",
+            "citation": "English translation by William Aggeler, <em>The Flowers of Evil</em> (Fresno: Academy Library Guild, 1954). Used with permission; not covered by this course’s CC BY-NC 4.0 licence."
+          }
+        ]
+      },
+      {
+        "heading": "Images",
+        "items": [
+          {
+            "kind": "web",
+            "citation": "Étienne Carjat, <em>Portrait of Charles Baudelaire</em>, about 1862. Public domain, via <a href=\"https://commons.wikimedia.org/wiki/File:%C3%89tienne_Carjat,_Portrait_of_Charles_Baudelaire,_circa_1862.jpg\">Wikimedia Commons</a>."
+          },
+          {
+            "kind": "web",
+            "citation": "Title page of <em>Les Fleurs du Mal</em> (Paris: Poulet-Malassis et de Broise, 1857), with Baudelaire’s corrections. Public domain, via <a href=\"https://commons.wikimedia.org/wiki/File:Fleurs_du_mal.jpg\">Wikimedia Commons</a>."
+          }
+        ]
+      }
+    ]
+  }
+}

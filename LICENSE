@@ -21,6 +21,7 @@ Copyright holder for both licenses:
 | `docs/culp-syllabi/` — the CULP syllabi, for reference only         | **neither**             |
 | Cambridge logos, wordmarks and visual-language imagery              | **neither** — see below |
 | `public/fonts/feijoa/` (never committed; git-ignored)               | **neither** — see below |
+| `lo-config/lo-01-reading-baudelaire/modals/*-translation/`          | **neither** — see below |
 
 Third-party dependencies are covered by their own licenses. Open Sans, the
 public default typeface, is Apache-2.0.
@@ -114,6 +115,12 @@ Notes on how this repository handles them:
   **never committed** (`public/fonts/feijoa/*` is git-ignored). A deploy that
   holds a valid Klim license may drop them in locally. Without them, Open Sans
   (Apache-2.0) renders as the fallback.
+- **The Baudelaire translations.** The English translations in
+  `lo-config/lo-01-reading-baudelaire/modals/*-translation/` are William Aggeler's,
+  from _The Flowers of Evil_ (Fresno: Academy Library Guild, 1954). They are used
+  with permission and credited where they appear, and are not covered by this
+  course's CC BY-NC 4.0 licence. Forks must ask for their own permission or remove
+  them.
 - **Logos and wordmarks.** Any Cambridge mark that ships in this repository does
   so for use by the University only, and is covered by the disclaimer above.
 
