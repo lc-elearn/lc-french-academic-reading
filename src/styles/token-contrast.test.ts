@@ -10,7 +10,7 @@
  * surface would have shipped it.
  *
  * WHY HERE AND NOT IN src/guards/: the same reasoning as `token-presets.test.ts` — that
- * glob is `bun run guards`, the nine guards. This runs in `bun run test`.
+ * glob is `bun run guards`, the nine repository sweeps (b–j). This runs in `bun run test`.
  *
  * The resolver is calibrated against Chromium, not just against itself: the dark
  * `--muted` mix must come out as the `#494d55` axe read off the rendered page.
@@ -89,4 +89,48 @@ describe('every semantic pair clears AA text contrast', () => {
       );
     });
   });
+});
+
+// Validate run, 2026-12-10: the destructive Button (flash cards' Reset) sits on a --card
+// panel, not only on the page. In dark mode its tint over --card measured 3.75:1 at rest
+// (axe read #ec887b on #5d3e42) and 3.54:1 hovered. Its label must clear AA on the
+// resting tint (dark:bg-destructive/20) and the hover tint (/30), over both surfaces.
+describe('the destructive Button label in dark mode, in every token file', () => {
+  for (const file of TOKEN_FILES) {
+    const dark = readTokenBlock(palette, read(file), 'dark');
+    const text = toHex(resolveToken('--destructive-text', dark));
+    const tint = resolveToken('--destructive', dark);
+    for (const surface of ['--card', '--background']) {
+      for (const alpha of [0.2, 0.3]) {
+        it(`${file}: on the ${alpha * 100}% tint over ${surface}`, () => {
+          const ground = resolveToken(surface, dark).map(
+            (channel, i) => channel * (1 - alpha) + (tint[i] ?? 0) * alpha,
+          ) as unknown as Parameters<typeof toHex>[0];
+          expect(contrastRatio(text, toHex(ground))).toBeGreaterThanOrEqual(AA_TEXT);
+        });
+      }
+    }
+  }
+});
+
+// E68 P1: emphasis (<em>, <strong> in lesson text) is Cambridge purple, mixed towards
+// --slate-4 in the light theme and towards white in the dark one until it reads as text on
+// the page, the card, the popover and a table header's --muted (measured on the page:
+// 5.43:1 light, 8.67:1 dark; on --muted 4.91:1 light, 4.96:1 dark). Every token file carries it.
+describe('the emphasis colour, in every token file', () => {
+  for (const file of TOKEN_FILES) {
+    for (const block of ['root', 'dark'] as const) {
+      // The page, and the card, popover and muted (a table header) surfaces an emphasised word can sit on.
+      for (const surface of ['--background', '--card', '--popover', '--muted']) {
+        it(`${file} ${block}: --emphasis clears AA on ${surface}`, () => {
+          const tokens = readTokenBlock(palette, read(file), block);
+          const ratio = contrastRatio(
+            toHex(resolveToken('--emphasis', tokens)),
+            toHex(resolveToken(surface, tokens)),
+          );
+          expect(ratio).toBeGreaterThanOrEqual(AA_TEXT);
+        });
+      }
+    }
+  }
 });

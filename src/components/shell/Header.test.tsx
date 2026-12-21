@@ -56,8 +56,10 @@ describe('Header', () => {
   test('nav text is navLabel when given, otherwise label', () => {
     const html = renderToStaticMarkup(<Header sections={SECTIONS} />);
     // The grammar section's heading is too long for a nav bar, so it sets navLabel.
-    expect(html).toContain('>Grammar<');
-    expect(html).not.toContain('Grammar: formal and informal address');
+    // The row; the ☰ panel shows the full name too (E68, P4, tested below).
+    const row = html.slice(0, html.indexOf('site-header-panel-links'));
+    expect(row).toContain('>Grammar<');
+    expect(row).not.toContain('Grammar: formal and informal address');
     // Sections without an override keep their label.
     expect(html).toContain('>Vocabulary<');
   });
@@ -194,5 +196,118 @@ describe('Header', () => {
       <Header sections={SECTIONS} themeToggle={<span data-testid="toggle-slot" />} />,
     );
     expect(html).toContain('data-testid="toggle-slot"');
+  });
+});
+
+// RTL spec §4.3: a segmented title renders each tagged segment in its own span.
+describe('Header with language segments', () => {
+  const MIXED = [{ text: 'Course ' }, { text: 'درس', lang: 'ar' }];
+
+  test('the brand link renders a segmented site title through its spans', () => {
+    const html = renderToStaticMarkup(<Header sections={SECTIONS} siteTitle={MIXED} />);
+    expect(html).toContain('Course <span lang="ar" dir="rtl">درس</span>');
+  });
+
+  test('a section link renders a segmented navLabel, falling back to a segmented label', () => {
+    const html = renderToStaticMarkup(
+      <Header
+        sections={[
+          { id: 'a', label: 'Long', navLabel: MIXED },
+          { id: 'b', label: MIXED },
+        ]}
+      />,
+    );
+    expect(
+      html.match(/Course <span lang="ar" dir="rtl">درس<\/span>/g)?.length,
+    ).toBeGreaterThanOrEqual(2);
+  });
+});
+
+// Codex review, finding 2: the brand link is a flex row with a gap, so each segment as
+// its own flex item would gain a gap the author never wrote. A segmented title is one
+// inline run inside one element; a plain string stays a bare text node, as before.
+describe('Header brand title as one inline run', () => {
+  test('adjacent segments with no authored space share one element', () => {
+    const html = renderToStaticMarkup(
+      <Header sections={SECTIONS} siteTitle={[{ text: 'Course' }, { text: 'درس', lang: 'ar' }]} />,
+    );
+    expect(html).toMatch(
+      /aria-hidden="true"><\/span><span>Course<span lang="ar" dir="rtl">درس<\/span><\/span><\/a>/,
+    );
+  });
+
+  test('a plain-string title is still a bare text node after the mark', () => {
+    const html = renderToStaticMarkup(<Header sections={SECTIONS} siteTitle="My Course" />);
+    expect(html).toMatch(/aria-hidden="true"><\/span>My Course<\/a>/);
+  });
+});
+
+// Validate run, 2026-12-10: the bar is translucent (80% --card, blurred), and the mobile
+// panel's links, 80% --foreground, measured 4.11:1 in dark mode where a busy banner
+// scrolled behind the open panel. The open panel is a solid --card plane, so its
+// links' contrast no longer depends on what is under it.
+describe('the mobile panel', () => {
+  test('paints a solid --card background', () => {
+    const panel = /\.site-header-panel\s*\{([^}]*)\}/.exec(HEADER_CSS)?.[1] ?? '';
+    expect(panel).toContain('background-color: var(--card);');
+  });
+});
+
+describe('Header — full names in the menu panel (E68, P4)', () => {
+  const POEMS: readonly NavSection[] = [
+    { id: 'poem-1', label: 'Au lecteur', navLabel: 'Poem 1' },
+    { id: 'plain', label: 'Plain' },
+  ];
+
+  function rowAndPanel(sections: readonly NavSection[]) {
+    const html = renderToStaticMarkup(<Header sections={sections} />);
+    const at = html.indexOf('site-header-panel-links');
+    return { row: html.slice(0, at), panel: html.slice(at) };
+  }
+
+  test('the panel shows "navLabel: label"; the row keeps the short navLabel', () => {
+    const { row, panel } = rowAndPanel(POEMS);
+    expect(panel).toContain('Poem 1: Au lecteur');
+    expect(row).toContain('>Poem 1<');
+    expect(row).not.toContain('Au lecteur');
+  });
+
+  test('a label that already starts with its navLabel is shown alone in the panel', () => {
+    const { panel } = rowAndPanel(SECTIONS);
+    expect(panel).toContain('Grammar: formal and informal address');
+    expect(panel).not.toContain('Grammar: Grammar');
+  });
+
+  test('the comparison ignores case and surrounding space', () => {
+    const { panel } = rowAndPanel([{ id: 'a', label: 'grammar basics', navLabel: ' Grammar ' }]);
+    expect(panel).not.toContain(': grammar basics');
+  });
+
+  test('a section without a navLabel shows its label in both', () => {
+    const { row, panel } = rowAndPanel(POEMS);
+    expect(row).toContain('>Plain<');
+    expect(panel).toContain('>Plain<');
+    expect(panel).not.toContain(': Plain');
+  });
+});
+
+describe('Header — a long menu stays folded up to 64rem (E68, P6)', () => {
+  const many = (count: number): readonly NavSection[] =>
+    Array.from({ length: count }, (_, index) => ({ id: `s${index}`, label: `Section ${index}` }));
+
+  test('six sections put the long-menu class on the header; five do not', () => {
+    const six = renderToStaticMarkup(<Header sections={many(6)} />);
+    const five = renderToStaticMarkup(<Header sections={many(5)} />);
+    expect(six).toMatch(/<header class="site-header site-header-long"/);
+    expect(five).toMatch(/<header class="site-header"/);
+    expect(five).not.toContain('site-header-long');
+  });
+
+  test('the css switches a long menu at 64rem and the others at 40rem', () => {
+    const at40 = /@media \(width >= 40rem\)\s*\{([\s\S]*?)\n {2}\}/.exec(HEADER_CSS)?.[1] ?? '';
+    const at64 = /@media \(width >= 64rem\)\s*\{([\s\S]*?)\n {2}\}/.exec(HEADER_CSS)?.[1] ?? '';
+    expect(at40).toContain(':not(.site-header-long)');
+    expect(at64).toContain('.site-header-long .site-header-links');
+    expect(at64).toMatch(/display:\s*flex/);
   });
 });

@@ -43,6 +43,7 @@ describe('text and emphasis', () => {
     expect(html).toMatch(
       /<strong class="[^"]*whitespace-nowrap[^"]*"><svg[^>]*lucide-layers[^>]*>[\s\S]*?<\/svg>Semantic<\/strong>/,
     );
+    expect(html).toContain('rich-text-control');
     expect(html).toMatch(/<svg[^>]*lucide-eye-off[^>]*>[\s\S]*?<\/svg>Hide Russian<\/strong>/);
   });
 
@@ -99,6 +100,16 @@ describe('modal links', () => {
       '<a class="modal-link" href="#content" data-modal-target="tuvous">vous</a>',
     );
     expect(html).not.toContain('href');
+  });
+
+  // E68 P5: the icon says "this opens a window", before the words, hidden from assistive
+  // tech so the accessible name stays the link's text.
+  test('an information icon comes first, hidden from assistive tech; the name is the text', () => {
+    const html = renderAuthored('<a class="modal-link" data-modal-target="t">vous</a>');
+    expect(html).toMatch(
+      /<button[^>]*class="modal-link"[^>]*><svg[^>]*class="[^"]*modal-link-icon[^"]*"[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/svg>vous<\/button>/,
+    );
+    expect(html).toContain('lucide-info');
   });
 
   test('is an explicit type="button" so it never submits a surrounding form', () => {
@@ -177,4 +188,25 @@ test('.hover-term is bold, in --hover-term, with a dotted underline', () => {
   expect(rule).toContain('color: var(--hover-term);');
   expect(rule).toContain('font-weight: 700;');
   expect(rule).toContain('text-decoration-style: dotted;');
+});
+
+describe('language spans (RTL spec §4.4)', () => {
+  test('renders lang always, and dir only where the direction changes', () => {
+    expect(renderAuthored("a <span lang='ar'>ع <span lang='en'>E</span></span>")).toBe(
+      'a <span lang="ar" dir="rtl">ع <span lang="en" dir="ltr">E</span></span>',
+    );
+  });
+
+  test('a same-direction language gets lang and no dir', () => {
+    expect(renderAuthored("<span lang='es'>hola</span>")).toBe('<span lang="es">hola</span>');
+  });
+
+  test("a span marked data-example='incorrect' renders exactly as an unmarked one (spec §8.1)", () => {
+    expect(renderAuthored("a <span lang='fa' data-example='incorrect'>ي</span>")).toBe(
+      renderAuthored("a <span lang='fa'>ي</span>"),
+    );
+    expect(renderAuthored("<span lang='fa' data-example='incorrect'>ي</span>")).toBe(
+      '<span lang="fa" dir="rtl">ي</span>',
+    );
+  });
 });

@@ -19,12 +19,23 @@
  * term sits inside a paragraph.
  */
 import { useEffect, useId, useLayoutEffect, useReducer, useRef, type ReactNode } from 'react';
+import { LangProvider } from '@/components/lang/LangProvider';
+import { TitleText } from '@/components/lang/TitleText';
 import { RichText } from '../RichText';
-import { CLOSED, hoverCardReducer, pathTree, PINNED } from './hover-card';
+import { CLOSED, hoverCardReducer, isInlineCard, pathTree, PINNED } from './hover-card';
 import { useHoverCard } from './hover-context';
 
 /** Pointer leaves → close after this long, so the pointer can cross into the card. */
 const CLOSE_DELAY_MS = 150;
+
+/**
+ * The card's language context. The card writes `lang` and no `dir`, so this passes no
+ * `dir`: direction is inherited, as the DOM inherits it (RTL plan, second review, item 1).
+ * A segmented title inside a Spanish card then marks its untagged English `lang="en"`.
+ */
+function CardLang({ lang, children }: { lang: string | undefined; children: ReactNode }) {
+  return lang === undefined ? children : <LangProvider lang={lang}>{children}</LangProvider>;
+}
 /** The card keeps this far from the viewport's edges. */
 const EDGE_GAP_PX = 16;
 
@@ -48,6 +59,7 @@ export function HoverTerm({ target, children, defaultOpen = false }: HoverTermPr
     const element = cardRef.current;
     if (!state.isOpen || !element) return;
     element.style.insetInlineStart = '';
+    element.style.removeProperty('--hover-card-shift');
     const rect = element.getBoundingClientRect();
     // The layout viewport, not innerWidth: a phone zoomed out to show an overflow
     // reports the zoomed width there, and the card would be nudged short of the edge.
@@ -56,7 +68,11 @@ export function HoverTerm({ target, children, defaultOpen = false }: HoverTermPr
     const shift = Math.min(Math.max(overflow, 0), Math.max(rect.left - EDGE_GAP_PX, 0));
     // Moved by its offset, not a transform: a transformed box still widens the page's
     // scroll area on a phone by its untransformed position.
-    if (shift > 0) element.style.insetInlineStart = `-${shift}px`;
+    if (shift > 0) {
+      element.style.insetInlineStart = `-${shift}px`;
+      // The arrow keeps pointing at the term: it moves right by as much as the card moved left.
+      element.style.setProperty('--hover-card-shift', `${shift}px`);
+    }
   }, [state.isOpen]);
 
   useLayoutEffect(() => () => clearTimeout(closeTimer.current), []);
@@ -106,27 +122,36 @@ export function HoverTerm({ target, children, defaultOpen = false }: HoverTermPr
         {children}
       </button>
       {state.isOpen ? (
-        <span ref={cardRef} id={cardId} className="hover-card" lang={card.lang}>
-          {card.title === undefined ? null : (
-            <strong className="hover-card-title">{card.title}</strong>
-          )}
-          {card.path === undefined ? null : (
-            <>
-              <span className="hover-card-tree" aria-hidden="true">
-                {pathTree(card.path).map((line) => (
-                  <span key={line.text} className={line.isFile ? 'hover-card-file' : undefined}>
-                    {line.text}
-                  </span>
-                ))}
+        <span
+          ref={cardRef}
+          id={cardId}
+          className={isInlineCard(card) ? 'hover-card hover-card-inline' : 'hover-card'}
+          lang={card.lang}
+        >
+          <CardLang lang={card.lang}>
+            {card.title === undefined ? null : (
+              <strong className="hover-card-title">
+                {typeof card.title === 'string' ? card.title : <TitleText value={card.title} />}
+              </strong>
+            )}
+            {card.path === undefined ? null : (
+              <>
+                <span className="hover-card-tree" aria-hidden="true">
+                  {pathTree(card.path).map((line) => (
+                    <span key={line.text} className={line.isFile ? 'hover-card-file' : undefined}>
+                      {line.text}
+                    </span>
+                  ))}
+                </span>
+                <code className="hover-card-path">{card.path}</code>
+              </>
+            )}
+            {card.content.map((nodes, index) => (
+              <span key={index} className="hover-card-line">
+                <RichText nodes={nodes} />
               </span>
-              <code className="hover-card-path">{card.path}</code>
-            </>
-          )}
-          {card.content.map((nodes, index) => (
-            <span key={index} className="hover-card-line">
-              <RichText nodes={nodes} />
-            </span>
-          ))}
+            ))}
+          </CardLang>
         </span>
       ) : null}
     </span>

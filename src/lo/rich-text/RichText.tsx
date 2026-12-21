@@ -14,6 +14,7 @@
  */
 import { ExternalLink } from 'lucide-react';
 import { AudioClip } from '@/components/audio/AudioClip';
+import { LangSpan } from '@/components/lang/LangSpan';
 import { resolveLabel } from '@/config/ui-strings';
 import { resolveAsset } from '@/lib/assets';
 import type { RichTextNode } from './rich-text-nodes';
@@ -45,7 +46,7 @@ function RichTextNodeView({ node }: { node: RichTextNode }) {
         );
       }
       return (
-        <strong className="whitespace-nowrap">
+        <strong className="rich-text-control whitespace-nowrap">
           <ControlGlyph glyph={glyph} />
           <RichText nodes={node.children} />
         </strong>
@@ -85,6 +86,12 @@ function RichTextNodeView({ node }: { node: RichTextNode }) {
         <HoverTerm target={node.target}>
           <RichText nodes={node.children} />
         </HoverTerm>
+      );
+    case 'lang':
+      return (
+        <LangSpan lang={node.lang}>
+          <RichText nodes={node.children} />
+        </LangSpan>
       );
     case 'audio':
       // The speaker variant has no visible text, so `title` is its accessible name.

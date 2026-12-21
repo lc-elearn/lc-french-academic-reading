@@ -226,6 +226,15 @@ bun run dev     # leave running; the browser updates as you save
   which inverts the Slate ramp, with `color-mix` lifting the dark surfaces (card,
   popover, muted) off the Slate-4 base. Change a primitive, check both themes.
 
+**The emphasis colour.** `--emphasis` (Cambridge purple, mixed towards the ink in light
+mode and towards white in dark) colours `<em>` and `<strong>` in lesson **paragraphs,
+lists and table cells** (a table header is `--muted`, which the token test covers). It is
+deliberately **not** applied in callouts, outcomes, sources, the vocabulary summary or
+captions (tinted surfaces, where it would fail contrast), **inside a control** (a popup
+link, a link or a hover term keeps its own colour), or on a **bold control name** with
+its glyph, which stays ink. A new palette must keep `--emphasis` at 4.5:1 or better on
+the background, card, popover and muted surfaces; `token-contrast.test.ts` checks it.
+
 ---
 
 ## Job 2 — switch the primary preset (change the CTA / button colour)
@@ -396,7 +405,7 @@ If you only changed CSS and want a fast answer first:
 bun run lint:css && bun run guards
 ```
 
-`guards` is the repo-wide invariant sweep — about a second. It is a _subset_ of
+`guards` is the repo-wide invariant sweep — about 10 seconds, most of it start-up. It is a _subset_ of
 `test`, never a replacement for the full gate above.
 
 > Use `bun run test`, **not** `bun test`. They are different runners, and the
