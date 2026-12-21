@@ -37,11 +37,6 @@
       "id": "extension",
       "label": "Extension",
       "blocks": ["07-prose"]
-    },
-    {
-      "id": "sources",
-      "label": "Sources",
-      "blocks": ["08-sources"]
     }
   ],
   "modals": [

@@ -11,7 +11,8 @@
     ],
     "image": {
       "src": "images/lo-01-reading-baudelaire/00-intro/baudelaire-carjat-1862.jpg",
-      "alt": "Photograph of Charles Baudelaire by Étienne Carjat, about 1862"
+      "alt": "Photograph of Charles Baudelaire by Étienne Carjat, about 1862",
+      "caption": "Étienne Carjat, <em>Portrait of Charles Baudelaire</em>, about 1862. Public domain, via <a href=\"https://commons.wikimedia.org/wiki/File:%C3%89tienne_Carjat,_Portrait_of_Charles_Baudelaire,_circa_1862.jpg\">Wikimedia Commons</a>."
     }
   }
 }

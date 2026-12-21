@@ -3,7 +3,7 @@
   "presentation": "plain",
   "content": {
     "text": [
-      "Read the poem Le Flacon from Les Fleurs du Mal and answer the following comprehension questions.",
+      "Read the poem <em>Le Flacon</em> from <em>Les Fleurs du Mal</em> and answer the following comprehension questions.",
       "Select a marked word to see its meaning, and a number in square brackets to read a note on the line.",
       "Il est de forts parfums pour qui toute matière<br>Est poreuse.<a class=\"modal-link\" href=\"#content\" data-modal-target=\"le-flacon-note-1\">[1]</a> On dirait qu'ils pénètrent le verre.<a class=\"modal-link\" href=\"#content\" data-modal-target=\"le-flacon-note-2\">[2]</a><br>En ouvrant un coffret venu de l'Orient<br>Dont la serrure grince et <span class=\"hover-term\" data-hover-target=\"rechigne\">rechigne</span> en criant,",
       "Ou dans une maison déserte quelque armoire<br>Pleine de l'âcre odeur des temps, poudreuse et noire,<br>Parfois on trouve un vieux <span class=\"hover-term\" data-hover-target=\"flacon\">flacon</span> qui se souvient,<br>D'où <span class=\"hover-term\" data-hover-target=\"jaillit\">jaillit</span> toute vive une âme qui revient.<a class=\"modal-link\" href=\"#content\" data-modal-target=\"le-flacon-note-3\">[3]</a>",
@@ -12,8 +12,8 @@
       "Il la terrasse au bord d'un gouffre séculaire,<br>Où, Lazare odorant déchirant <span class=\"hover-term\" data-hover-target=\"son-suaire\">son suaire</span>,<a class=\"modal-link\" href=\"#content\" data-modal-target=\"le-flacon-note-7\">[7]</a><br>Se meut dans son réveil le cadavre spectral<br>D'un vieil amour <span class=\"hover-term\" data-hover-target=\"ranci\">ranci</span>, charmant et sépulcral.<a class=\"modal-link\" href=\"#content\" data-modal-target=\"le-flacon-note-8\">[8]</a>",
       "Ainsi, quand je serai perdu dans la mémoire<br>Des hommes, dans le coin d'une sinistre armoire<br>Quand on m'aura jeté, vieux <span class=\"hover-term\" data-hover-target=\"flacon\">flacon</span> désolé,<br>Décrépit, poudreux, sale, abject, visqueux, fêlé,<a class=\"modal-link\" href=\"#content\" data-modal-target=\"le-flacon-note-9\">[9]</a>",
       "Je serai ton cercueil,<a class=\"modal-link\" href=\"#content\" data-modal-target=\"le-flacon-note-10\">[10]</a> aimable pestilence!<a class=\"modal-link\" href=\"#content\" data-modal-target=\"le-flacon-note-11\">[11]</a><br>Le témoin de ta force et de ta virulence,<br>Cher poison préparé par les anges! liqueur<br>Qui me ronge, ô la vie et la mort de mon coeur!<a class=\"modal-link\" href=\"#content\" data-modal-target=\"le-flacon-note-12\">[12]</a>",
-      "<em>Les Fleurs du mal, par Charles Baudelaire. Paris, Poulet-Malassis et de Broise, 1857.</em>",
       "<a class=\"modal-link\" href=\"#content\" data-modal-target=\"le-flacon-translation\">Read an English translation of <em>Le Flacon</em></a>"
-    ]
+    ],
+    "caption": "Text: <em>Les Fleurs du mal, par Charles Baudelaire. Paris, Poulet-Malassis et de Broise, 1857.</em> Via <a href=\"https://fleursdumal.org/poem/143\">fleursdumal.org</a>. English translation by William Aggeler, <em>The Flowers of Evil</em> (Fresno: Academy Library Guild, 1954). Used with permission; not covered by this course’s CC BY-NC 4.0 licence."
   }
 }
