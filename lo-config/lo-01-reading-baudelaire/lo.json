@@ -15,18 +15,21 @@
     {
       "id": "au-lecteur",
       "label": "Au lecteur",
+      "navLabel": "Poem 1",
       "blocks": ["04-prose"],
       "exercises": ["01-radio-quiz"]
     },
     {
       "id": "une-charogne",
       "label": "Une Charogne",
+      "navLabel": "Poem 2",
       "blocks": ["05-prose"],
       "exercises": ["02-radio-quiz"]
     },
     {
       "id": "le-flacon",
       "label": "Le Flacon",
+      "navLabel": "Poem 3",
       "blocks": ["06-prose"],
       "exercises": ["03-radio-quiz"]
     },
