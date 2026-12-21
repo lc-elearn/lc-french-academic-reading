@@ -61,6 +61,7 @@
     "au-lecteur-note-14",
     "au-lecteur-note-15",
     "au-lecteur-note-16",
+    "au-lecteur-translation",
     "une-charogne-note-1",
     "une-charogne-note-2",
     "une-charogne-note-3",
@@ -73,6 +74,7 @@
     "une-charogne-note-10",
     "une-charogne-note-11",
     "une-charogne-note-12",
+    "une-charogne-translation",
     "le-flacon-note-1",
     "le-flacon-note-2",
     "le-flacon-note-3",
@@ -85,6 +87,7 @@
     "le-flacon-note-10",
     "le-flacon-note-11",
     "le-flacon-note-12",
+    "le-flacon-translation",
     "credits"
   ],
   "hovers": [
