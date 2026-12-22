@@ -1,5 +1,13 @@
 {
-  "title": "Note 4: Mille pensers dormaient, ..., lamés d'or.",
+  "title": [
+    {
+      "text": "Note 4: "
+    },
+    {
+      "text": "Mille pensers dormaient, ..., lamés d'or.",
+      "lang": "fr"
+    }
+  ],
   "content": [
     "Here the memories are described like beautifully-coloured moths or butterflies that emerge from the cupboard and flutter about in a disorienting manner."
   ]

@@ -1,4 +1,9 @@
 {
-  "title": "un bâillement",
+  "title": [
+    {
+      "text": "un bâillement",
+      "lang": "fr"
+    }
+  ],
   "content": ["<em>a yawn</em>"]
 }

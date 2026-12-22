@@ -1,5 +1,13 @@
 {
-  "title": "Note 10: vous",
+  "title": [
+    {
+      "text": "Note 10: "
+    },
+    {
+      "text": "vous",
+      "lang": "fr"
+    }
+  ],
   "content": [
     "The use of the ‘<span lang=\"fr\"><em>vous</em></span>’ form is significant since this form of address is not used in any other poem in the cycle (XXII-XXXIX). What effect does it have?"
   ]

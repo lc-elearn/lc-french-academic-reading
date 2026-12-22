@@ -1,4 +1,9 @@
 {
-  "title": "son suaire",
+  "title": [
+    {
+      "text": "son suaire",
+      "lang": "fr"
+    }
+  ],
   "content": ["<em>his shroud</em>"]
 }

@@ -1,4 +1,12 @@
 {
-  "title": "Note 7: Ainsi qu'un débauché ... une vieille orange.",
+  "title": [
+    {
+      "text": "Note 7: "
+    },
+    {
+      "text": "Ainsi qu'un débauché ... une vieille orange.",
+      "lang": "fr"
+    }
+  ],
   "content": ["How is erotic love rendered here ?"]
 }

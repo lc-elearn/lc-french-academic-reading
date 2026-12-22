@@ -1,5 +1,13 @@
 {
-  "title": "Note 5: Comme une fleur s'épanouir.",
+  "title": [
+    {
+      "text": "Note 5: "
+    },
+    {
+      "text": "Comme une fleur s'épanouir.",
+      "lang": "fr"
+    }
+  ],
   "content": [
     "This description of the carcasss opening out ‘<span lang=\"fr\"><em>comme une fleur</em></span>’ is an echo of the title of the book. It relates to the central idea in Baudelaire’s work of cultivating and transforming the ugly and evil into something beautiful."
   ]

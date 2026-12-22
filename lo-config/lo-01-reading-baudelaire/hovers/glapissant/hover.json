@@ -1,4 +1,9 @@
 {
-  "title": "glapissant, glapir",
+  "title": [
+    {
+      "text": "glapissant, glapir",
+      "lang": "fr"
+    }
+  ],
   "content": ["<em>yelping, to yelp</em>"]
 }

@@ -1,4 +1,9 @@
 {
-  "title": "la lésine",
+  "title": [
+    {
+      "text": "la lésine",
+      "lang": "fr"
+    }
+  ],
   "content": ["<em>stinginess</em>"]
 }

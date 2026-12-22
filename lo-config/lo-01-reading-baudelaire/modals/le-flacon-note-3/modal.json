@@ -1,5 +1,13 @@
 {
-  "title": "Note 3: Ou dans une maison ... une âme qui revient.",
+  "title": [
+    {
+      "text": "Note 3: "
+    },
+    {
+      "text": "Ou dans une maison ... une âme qui revient.",
+      "lang": "fr"
+    }
+  ],
   "content": [
     "Out of the old deserted cupboard, dusty and dark ‘<em>gushes forth (‘<span lang=\"fr\">jaillit</span>’) a soul full of life</em>’. This resurrection is described in different ways as the poem progresses and is contained or enveloped by the ‘<span lang=\"fr\"><em>armoire</em></span>’ of line 5 and the ‘<span lang=\"fr\"><em>armoire</em></span>’ of line 23-24."
   ]

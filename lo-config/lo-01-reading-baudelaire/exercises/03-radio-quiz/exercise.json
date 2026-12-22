@@ -1,6 +1,14 @@
 {
   "type": "radio-quiz",
-  "title": "Comprehension: Le Flacon",
+  "title": [
+    {
+      "text": "Comprehension: "
+    },
+    {
+      "text": "Le Flacon",
+      "lang": "fr"
+    }
+  ],
   "content": {
     "questions": [
       {

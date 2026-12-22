@@ -1,6 +1,11 @@
 {
   "type": "intro",
-  "title": "Les Fleurs du Mal",
+  "title": [
+    {
+      "text": "Les Fleurs du Mal",
+      "lang": "fr"
+    }
+  ],
   "content": {
     "text": [
       "Baudelaire’s <span lang=\"fr\"><em>Les Fleurs du Mal</em></span> is full of dualities which create a range of tensions: love and hatred, desire and disgust, the allure of sin and the excess of remorse, sensuality and asceticism, oblivion and lucidity, idealism and baseness. Every experience allows for the awareness of its opposite. Moments of epiphany are replaced by ‘<span lang=\"fr\"><em>ennui</em></span>’ (a word that is very difficult to translate, meaning ‘<em>boredom</em>’ but also, for Baudelaire, a more gnawing and haunting form of melancholy and depression, linked with his description of ‘<em>spleen</em>’). Nostalgia combined with a biting irony dominate the work.",

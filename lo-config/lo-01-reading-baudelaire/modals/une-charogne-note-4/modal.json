@@ -1,5 +1,13 @@
 {
-  "title": "Note 4: Et le ciel regardait la carcasse superbe",
+  "title": [
+    {
+      "text": "Note 4: "
+    },
+    {
+      "text": "Et le ciel regardait la carcasse superbe",
+      "lang": "fr"
+    }
+  ],
   "content": [
     "Notice from this line to 32, how simile and metaphor are used as ways of describing the process of transformation."
   ]

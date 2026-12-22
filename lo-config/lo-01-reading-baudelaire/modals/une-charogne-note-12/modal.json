@@ -1,5 +1,13 @@
 {
-  "title": "Note 12: Alors, ô ma beauté! ... De mes amours décomposés!",
+  "title": [
+    {
+      "text": "Note 12: "
+    },
+    {
+      "text": "Alors, ô ma beauté! ... De mes amours décomposés!",
+      "lang": "fr"
+    }
+  ],
   "content": [
     "In claiming he can redeem the bodily decay of his mistress, what is he saying about himself and about poetry? What attitude does he display towards his mistress ?"
   ]

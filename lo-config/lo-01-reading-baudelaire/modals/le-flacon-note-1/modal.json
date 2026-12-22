@@ -1,5 +1,13 @@
 {
-  "title": "Note 1: Il est de forts parfums ... Est poreuse.",
+  "title": [
+    {
+      "text": "Note 1: "
+    },
+    {
+      "text": "Il est de forts parfums ... Est poreuse.",
+      "lang": "fr"
+    }
+  ],
   "content": [
     "Note how, with the enjambement, the sense of the perfume seeping through is emphasised."
   ]

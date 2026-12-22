@@ -1,5 +1,13 @@
 {
-  "title": "Note 6: Aux objets répugnants nous trouvons des appas ;",
+  "title": [
+    {
+      "text": "Note 6: "
+    },
+    {
+      "text": "Aux objets répugnants nous trouvons des appas ;",
+      "lang": "fr"
+    }
+  ],
   "content": [
     "This notion of finding appeal in repugnant objects is central to <span lang=\"fr\"><em>Les Fleurs du Mal</em></span>."
   ]
