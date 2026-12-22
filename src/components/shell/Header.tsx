@@ -14,7 +14,9 @@
  *
  * Nav text is `navLabel ?? label` (LO decision D3, 2026-08-04): the section's `label`
  * is its `<h2>`, and a section whose heading is too long for a nav bar supplies the
- * shorter `navLabel` instead. Nothing here is hardcoded — including the introduction,
+ * shorter `navLabel` instead. The ☰ panel has room, so it shows "navLabel: label" where
+ * a section has both, or the label alone when it already starts with the navLabel (E68, P4).
+ * Nothing here is hardcoded — including the introduction,
  * which is an ordinary declared section like any other.
  *
  * A11y contract (spec §5): the closed mobile panel uses the `hidden` attribute
@@ -33,6 +35,8 @@ import { resolveAsset, resolveHomeHref } from '@/lib/assets';
 import { maskImageStyle } from '@/lib/mask-image';
 import type { NavSection } from './nav-section';
 import './header.css';
+import type { Title } from '@/config/title-schema';
+import { TitleRun, TitleText } from '@/components/lang/TitleText';
 
 interface HeaderProps {
   /** Ordered top-level sections; one nav link is derived per entry, in order. */
@@ -52,12 +56,28 @@ interface HeaderProps {
    */
   activeSectionId?: string;
   /** Site/course title for the brand link (defaults to the course config title). */
-  siteTitle?: string;
+  siteTitle?: Title;
   /** Dark-mode Switch slot (wired in step 6); rendered inside the nav. */
   themeToggle?: ReactNode;
 }
 
 const MOBILE_PANEL_ID = 'mobile-nav-panel';
+
+/** A Title's plain text, segments joined. */
+function plainText(title: Title): string {
+  return typeof title === 'string' ? title : title.map((segment) => segment.text).join('');
+}
+
+/** True when the panel should print "navLabel: label": the label does not already begin
+ *  with the navLabel ("Grammar" + "Grammar: formal and informal address" is one name). */
+function showsBothNames(section: NavSection): boolean {
+  if (section.navLabel === undefined) return false;
+  const short = plainText(section.navLabel).trim().toLowerCase();
+  return !plainText(section.label).trim().toLowerCase().startsWith(short);
+}
+
+/** A page with more sections than this keeps the ☰ menu until 64rem, not 40rem. */
+const LONG_MENU_SECTIONS = 5;
 
 /** The section links, shared verbatim by the desktop nav and the mobile panel so
  *  the entries are authored exactly once (spec §1). */
@@ -66,11 +86,14 @@ function NavLinks({
   activeSectionId,
   onNavigate,
   className,
+  fullNames,
 }: {
   sections: readonly NavSection[];
   activeSectionId?: string;
   onNavigate?: () => void;
   className?: string;
+  /** Show "navLabel: label" where a section has both (the ☰ panel has room; the row not). */
+  fullNames?: boolean;
 }) {
   return (
     <ul className={className}>
@@ -82,7 +105,15 @@ function NavLinks({
             onClick={onNavigate}
             className="site-header-link"
           >
-            {section.navLabel ?? section.label}
+            {fullNames && section.navLabel !== undefined && showsBothNames(section) ? (
+              <>
+                <TitleText value={section.navLabel} />
+                {': '}
+                <TitleText value={section.label} />
+              </>
+            ) : (
+              <TitleText value={fullNames ? section.label : (section.navLabel ?? section.label)} />
+            )}
           </a>
         </li>
       ))}
@@ -98,6 +129,9 @@ export default function Header({
 }: HeaderProps) {
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  // More than five links do not fit a tablet's row: stay folded to 64rem (E68, P6).
+  // From the count at render, so the prerender equals the first client render.
+  const isLongMenu = sections.length > LONG_MENU_SECTIONS;
 
   // Escape closes the mobile panel and returns focus to the toggle (spec §5).
   useEffect(() => {
@@ -114,7 +148,7 @@ export default function Header({
 
   return (
     // Painted `--card`, not `--background` — header.css says why.
-    <header className="site-header">
+    <header className={isLongMenu ? 'site-header site-header-long' : 'site-header'}>
       <nav aria-label="Main navigation" className="site-header-nav">
         {/* The brand links HOME, to the course landing page (Phase D) — not to
             #content as it once did. That was a second skip link, and PageLayout
@@ -140,7 +174,7 @@ export default function Header({
             style={maskImageStyle(resolveAsset(courseConfig.logo))}
             aria-hidden="true"
           />
-          {siteTitle}
+          <TitleRun value={siteTitle} />
         </a>
 
         <NavLinks
@@ -193,6 +227,7 @@ export default function Header({
           sections={sections}
           activeSectionId={activeSectionId}
           onNavigate={() => setIsMobileNavOpen(false)}
+          fullNames
           className="site-header-panel-links"
         />
       </div>

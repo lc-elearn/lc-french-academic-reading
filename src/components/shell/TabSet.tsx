@@ -36,8 +36,11 @@
  * Specs: docs/specs/2026-10-07-tabs-block-design.md §4, §5;
  *        docs/specs/2026-11-11-tab-exercises-design.md §5.
  */
-import { useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { FOCUS_OUTLINE } from './focus-outline';
+import { TitleRun, TitleText } from '@/components/lang/TitleText';
+import type { Title } from '@/config/title-schema';
+import { plainText } from '@/lib/title-text';
 import {
   Select,
   SelectContent,
@@ -54,24 +57,36 @@ const LIST_CLASSES = [
   '@3xl:flex',
 ].join(' ');
 
-/** A folder tab; the active one joins the panel by covering the list's rule: `-mb-0.5`
- *  pulls it 2px down over the rule and `bg-card` paints the rule out.
- *  The active tab has NO bottom border (template issue 156). A 2px bottom border met each
- *  side at a mitre, splitting the sides' bottom 2px diagonally, which left a notch where
- *  the left side runs on into the panel's left border and where the right side meets the
- *  rule; a transparent border is mitred the same way. The 2px goes back as padding, so
- *  the height does not change. With no width left to re-colour, the old `dark:` restating
- *  of the bottom colour has gone; `dark:data-active:border-primary` stays to override
- *  shadcn's `dark:…:border-input` (e2e/tab-set.spec.ts checks both themes). */
+/** A folder tab. Every tab sits 2px down over the list's rule (`-mb-0.5`), with no
+ *  bottom border and the 2px given back as padding, so a tab never moves when it is
+ *  selected (template issue 193): selection only changes colours, at once
+ *  (`transition-none`). The active tab's `bg-card` paints the rule out, joining it to the
+ *  panel; an idle tab's transparent borders leave the rule showing through.
+ *  No tab has a bottom border (template issue 156). A 2px bottom border met each side at a
+ *  mitre, splitting the sides' bottom 2px diagonally, which left a notch where the left
+ *  side runs on into the panel's left border and where the right side meets the rule; a
+ *  transparent border is mitred the same way.
+ *  Hover on an idle tab: its background is clipped to the padding box (`bg-clip-padding`,
+ *  so the transparent sides stay see-through) and an inset 2px `primary` shadow redraws the
+ *  rule the background would otherwise cover.
+ *  `dark:data-active:border-primary` overrides shadcn's `dark:…:border-input`
+ *  (e2e/tab-set.spec.ts checks both themes). */
 const TRIGGER_CLASSES = [
-  'h-auto flex-none cursor-pointer rounded-t-lg rounded-b-none border-2 border-transparent',
-  'px-5 py-3',
+  'h-auto flex-none cursor-pointer rounded-t-lg rounded-b-none border-2 border-b-0 border-transparent',
+  '-mb-0.5 px-5 pt-3 pb-[calc(var(--spacing)*3+2px)] transition-none bg-clip-padding',
   'text-center text-base font-normal whitespace-normal text-foreground dark:text-foreground',
-  'hover:bg-card data-active:-mb-0.5 data-active:border-primary data-active:border-b-0',
-  'data-active:pb-[calc(var(--spacing)*3+2px)] data-active:bg-card data-active:font-semibold',
+  'not-data-active:hover:bg-card not-data-active:hover:shadow-[inset_0_-2px_0_var(--color-primary)]',
+  'data-active:border-primary data-active:bg-card data-active:font-semibold',
   'dark:data-active:border-primary dark:data-active:bg-card',
   'group-data-[variant=default]/tabs-list:data-active:shadow-none focus-visible:ring-0',
   FOCUS_OUTLINE,
+].join(' ');
+
+/** The tab's label, with its bold width reserved (see the trigger below). */
+const LABEL_CLASSES = [
+  'grid justify-items-center',
+  'after:invisible after:col-start-1 after:row-start-1 after:font-semibold',
+  'after:content-[attr(data-label)]',
 ].join(' ');
 
 /** The narrow control: full width, a 52px touch target, ruled like the panel below. */
@@ -91,19 +106,32 @@ const PANEL_CLASSES = [
 /** One tab: a stable key, its visible label (also its name), and its panel. */
 export interface TabSetTab {
   readonly key: string;
-  readonly label: string;
+  readonly label: Title;
   readonly panel: ReactNode;
 }
 
-interface TabSetProps {
-  /** The tab row's accessible name (and the narrow dropdown's). */
-  label: string;
-  tabs: readonly TabSetTab[];
-}
+/**
+ * The tab row's accessible name (and the narrow dropdown's): a plain `label`, or the id
+ * of a visible heading to be `labelledBy`. A name from the DOM keeps a segmented title's
+ * language marks (RTL spec §4.5, §6.4); the tabs block passes its own `label`, the
+ * exercise set its accordion heading.
+ */
+type TabSetName = { label: string } | { labelledBy: string };
 
-export function TabSet({ label, tabs }: TabSetProps) {
+type TabSetProps = TabSetName & { tabs: readonly TabSetTab[] };
+
+export function TabSet(props: TabSetProps) {
+  const { tabs } = props;
   // Values are the tab's index: stable, because tabs are static config.
   const [value, setValue] = useState('0');
+  const name =
+    'label' in props ? { 'aria-label': props.label } : { 'aria-labelledby': props.labelledBy };
+  // Base UI links a tab to its panel only after hydration, so the prerendered page had
+  // tabs with no aria-controls (W3C Nu). Stable ids, set on both sides, put the links in
+  // the markup from the start; Base UI keeps using these ids once it takes over.
+  const uid = useId();
+  const tabId = (index: number) => `${uid}-tab-${index}`;
+  const panelId = (index: number) => `${uid}-panel-${index}`;
 
   return (
     // Its own container: "wide" is this set's width, not the viewport's.
@@ -116,27 +144,53 @@ export function TabSet({ label, tabs }: TabSetProps) {
               if (next !== null) setValue(next);
             }}
           >
-            <SelectTrigger aria-label={label} className={SELECT_TRIGGER_CLASSES}>
-              <SelectValue>{(chosen: string) => tabs[Number(chosen)]?.label}</SelectValue>
+            <SelectTrigger {...name} className={SELECT_TRIGGER_CLASSES}>
+              <SelectValue>
+                {(chosen: string) => {
+                  const tab = tabs[Number(chosen)];
+                  return tab === undefined ? null : <TitleRun value={tab.label} />;
+                }}
+              </SelectValue>
             </SelectTrigger>
             <SelectContent>
               {tabs.map((tab, index) => (
                 <SelectItem key={tab.key} value={String(index)}>
-                  {tab.label}
+                  <TitleRun value={tab.label} />
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
         </div>
-        <TabsList aria-label={label} activateOnFocus className={LIST_CLASSES}>
+        <TabsList {...name} activateOnFocus className={LIST_CLASSES}>
           {tabs.map((tab, index) => (
-            <TabsTrigger key={tab.key} value={String(index)} className={TRIGGER_CLASSES}>
-              {tab.label}
+            <TabsTrigger
+              key={tab.key}
+              value={String(index)}
+              id={tabId(index)}
+              aria-controls={panelId(index)}
+              className={TRIGGER_CLASSES}
+            >
+              {/* An invisible bold copy of the label, drawn by `::after` in the same grid
+                  cell, keeps the tab as wide as its bold label, so selecting it does not
+                  push its neighbours (issue 193). Generated content, so the label is in
+                  the page's text once; `invisible` keeps it out of the accessible name. */}
+              <span data-label={plainText(tab.label)} className={LABEL_CLASSES}>
+                <span className="col-start-1 row-start-1">
+                  <TitleText value={tab.label} />
+                </span>
+              </span>
             </TabsTrigger>
           ))}
         </TabsList>
         {tabs.map((tab, index) => (
-          <TabsContent key={tab.key} value={String(index)} keepMounted className={PANEL_CLASSES}>
+          <TabsContent
+            key={tab.key}
+            value={String(index)}
+            id={panelId(index)}
+            aria-labelledby={tabId(index)}
+            keepMounted
+            className={PANEL_CLASSES}
+          >
             {tab.panel}
           </TabsContent>
         ))}

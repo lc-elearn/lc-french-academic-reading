@@ -54,6 +54,9 @@
     --input: var(--cam-purple);
     --ring: var(--cam-indigo);
     --hover-term: var(--amber-deep);
+
+    /* Emphasis (E68): <em> and <strong> in lesson text. Cambridge purple darkened towards --slate-4, 5.4:1 on the page, 4.9:1 on --muted (a table header). */
+    --emphasis: color-mix(in oklab, var(--cam-purple) 70%, var(--slate-4));
     --flip-cue: var(--cam-light-blue);
     --flip-cue-foreground: var(--cam-dark-blue);
     --chart-1: var(--cam-crest);
@@ -124,7 +127,11 @@
     --accent-foreground: var(--white);
     --destructive: var(--cam-dark-crest);
     --destructive-foreground: var(--white);
-    --destructive-text: color-mix(in oklab, var(--destructive) 60%, var(--foreground));
+
+    /* Toward the light foreground here, far enough to clear AA on the Button's dark tint
+       over --card as well as the page: 4.93:1 at rest, 4.66:1 hovered (validate run,
+       2026-12-10; token-contrast.test.ts). */
+    --destructive-text: color-mix(in oklab, var(--destructive) 40%, var(--foreground));
     --success: var(--cam-green-soft);
     --success-foreground: var(--cam-dark-blue);
     --warning: var(--amber-soft);
@@ -133,6 +140,9 @@
     --input: color-mix(in oklab, var(--cam-purple) 60%, transparent);
     --ring: var(--cam-crest);
     --hover-term: var(--amber-soft);
+
+    /* Emphasis, dark theme: Cambridge purple lightened towards white (45% purple), 8.7:1 on the page, 5.9:1 on the card, 5.0:1 on --muted. */
+    --emphasis: color-mix(in oklab, var(--cam-purple) 45%, var(--white));
     --chart-1: var(--cam-crest);
     --chart-2: var(--cam-indigo);
     --chart-3: var(--cam-green);

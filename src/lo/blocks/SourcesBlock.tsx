@@ -20,7 +20,7 @@
  * icon in a tinted chip give the list the structure a run of citations lacks.
  *
  * NO STYLESHEET. `OutcomesBlock` is the precedent: utilities only. The CSS cap was
- * raised to 19 kB for this (docs/TOOLING.md, "Bundle budget").
+ * raised for this (docs/TOOLING.md, "Bundle budget").
  */
 import { BookOpenIcon, Globe } from 'lucide-react';
 import { resolveLabel } from '@/config/ui-strings';
@@ -48,10 +48,12 @@ function Source({ item }: { item: SourceItem }) {
           <span className="sr-only">{`${resolveLabel(LABEL_KEYS[item.kind])} `}</span>
           <RichText nodes={item.citation} />
         </p>
+        {/* A side remark on the citation, not a paragraph: a short <p> set wholly in
+            italic reads as a heading to WAVE ("possible heading", 2026-12-09). */}
         {item.note === undefined ? null : (
-          <p className="mt-1.5 text-sm text-muted-foreground italic">
+          <small className="mt-1.5 block text-sm text-muted-foreground italic">
             <RichText nodes={item.note} />
-          </p>
+          </small>
         )}
       </div>
     </li>
