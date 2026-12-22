@@ -1,4 +1,9 @@
 {
-  "title": "bourbeux",
+  "title": [
+    {
+      "text": "bourbeux",
+      "lang": "fr"
+    }
+  ],
   "content": ["<em>muddy</em>"]
 }

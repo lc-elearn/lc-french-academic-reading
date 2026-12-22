@@ -1,4 +1,9 @@
 {
-  "title": "le houka",
+  "title": [
+    {
+      "text": "le houka",
+      "lang": "fr"
+    }
+  ],
   "content": ["<em>water-pipe/hubbly-bubbly </em>"]
 }

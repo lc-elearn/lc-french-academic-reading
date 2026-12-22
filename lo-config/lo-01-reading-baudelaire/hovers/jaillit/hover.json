@@ -1,4 +1,9 @@
 {
-  "title": "jaillit, jailli",
+  "title": [
+    {
+      "text": "jaillit, jailli",
+      "lang": "fr"
+    }
+  ],
   "content": ["<em>spurt out</em>"]
 }

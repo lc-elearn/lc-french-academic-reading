@@ -1,6 +1,14 @@
 {
   "type": "radio-quiz",
-  "title": "Comprehension: Au lecteur",
+  "title": [
+    {
+      "text": "Comprehension: "
+    },
+    {
+      "text": "Au lecteur",
+      "lang": "fr"
+    }
+  ],
   "content": {
     "questions": [
       {

@@ -1,6 +1,14 @@
 {
-  "title": "Note 12: Il en est un plus laid, plus méchant, plus immonde!",
+  "title": [
+    {
+      "text": "Note 12: "
+    },
+    {
+      "text": "Il en est un plus laid, plus méchant, plus immonde!",
+      "lang": "fr"
+    }
+  ],
   "content": [
-    "Notice how ‘<em>Ennui</em>’ is isolated whilst the other tortures are packed together. What does this underline about the nature of ‘<em>Ennui</em>’ ?"
+    "Notice how ‘<span lang=\"fr\"><em>Ennui</em></span>’ is isolated whilst the other tortures are packed together. What does this underline about the nature of ‘<span lang=\"fr\"><em>Ennui</em></span>’ ?"
   ]
 }

@@ -1,4 +1,9 @@
 {
-  "title": "flacon",
+  "title": [
+    {
+      "text": "flacon",
+      "lang": "fr"
+    }
+  ],
   "content": ["<em>a flask/bottle</em>"]
 }

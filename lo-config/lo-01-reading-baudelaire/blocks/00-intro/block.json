@@ -4,14 +4,15 @@
   "content": {
     "text": [
       "This learning object is intended for students who want to improve their reading skills in general or want to explore French poetry.",
-      "Extracts from <em>Les Fleurs du Mal</em>, one of Baudelaire’s best known and most controversial works, offer an interesting place to start.",
-      "First published in 1857, <em>Les Fleurs du Mal</em> is a collection of poems arranged thematically rather than chronologically. The sections are entitled ‘<em>Au Lecteur</em>’; ‘<em>Spleen et Idéal</em>’; ‘<em>Tableaux Parisiens</em>’; ‘<em>Le Vin</em>’; ‘<em>Fleurs du Mal</em>’; ‘<em>Révolte</em>’ and end with ‘<em>La Mort</em>’.",
+      "Extracts from <span lang=\"fr\"><em>Les Fleurs du Mal</em></span>, one of Baudelaire’s best known and most controversial works, offer an interesting place to start.",
+      "First published in 1857, <span lang=\"fr\"><em>Les Fleurs du Mal</em></span> is a collection of poems arranged thematically rather than chronologically. The sections are entitled ‘<span lang=\"fr\"><em>Au Lecteur</em></span>’; ‘<span lang=\"fr\"><em>Spleen et Idéal</em></span>’; ‘<span lang=\"fr\"><em>Tableaux Parisiens</em></span>’; ‘<span lang=\"fr\"><em>Le Vin</em></span>’; ‘<span lang=\"fr\"><em>Fleurs du Mal</em></span>’; ‘<span lang=\"fr\"><em>Révolte</em></span>’ and end with ‘<span lang=\"fr\"><em>La Mort</em></span>’.",
       "The collection can thus be viewed as an anthology of poetry. Remembering that the word ‘<em>anthos</em>’ means ‘<em>flower</em>’ in Greek, the dedication to the poet Gautier, as well as several references within the poems seem to point to an invitation to read the collection as a bouquet of poems. In this way, the poems can be appreciated as individual ‘<em>flowers</em>’ picked from Baudelaire's life while their positioning within the arrangement can give them different significance and power through juxtaposition and reinforcement.",
-      "This learning object will focus on three poems from <em>Les Fleurs du Mal</em>: <em>Au lecteur</em>, <em>Une Charogne</em> and <em>Le Flacon</em>."
+      "This learning object will focus on three poems from <span lang=\"fr\"><em>Les Fleurs du Mal</em></span>: <span lang=\"fr\"><em>Au lecteur</em></span>, <span lang=\"fr\"><em>Une Charogne</em></span> and <span lang=\"fr\"><em>Le Flacon</em></span>."
     ],
     "image": {
       "src": "images/lo-01-reading-baudelaire/00-intro/baudelaire-carjat-1862.jpg",
-      "alt": "Photograph of Charles Baudelaire by Étienne Carjat, about 1862"
+      "alt": "Photograph of Charles Baudelaire by Étienne Carjat, about 1862",
+      "caption": "Étienne Carjat, <em>Portrait of Charles Baudelaire</em>, about 1862. Public domain, via <a href=\"https://commons.wikimedia.org/wiki/File:%C3%89tienne_Carjat,_Portrait_of_Charles_Baudelaire,_circa_1862.jpg\">Wikimedia Commons</a>."
     }
   }
 }

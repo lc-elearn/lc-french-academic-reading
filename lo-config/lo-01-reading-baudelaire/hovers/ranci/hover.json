@@ -1,4 +1,9 @@
 {
-  "title": "ranci",
+  "title": [
+    {
+      "text": "ranci",
+      "lang": "fr"
+    }
+  ],
   "content": ["<em>spoiled</em>"]
 }

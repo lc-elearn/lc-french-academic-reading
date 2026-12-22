@@ -1,4 +1,9 @@
 {
-  "title": "le van",
+  "title": [
+    {
+      "text": "le van",
+      "lang": "fr"
+    }
+  ],
   "content": ["<em>winnowing- fan</em>"]
 }

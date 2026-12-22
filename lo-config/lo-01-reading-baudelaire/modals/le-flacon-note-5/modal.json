@@ -1,5 +1,13 @@
 {
-  "title": "Note 5: Voilà",
+  "title": [
+    {
+      "text": "Note 5: "
+    },
+    {
+      "text": "Voilà",
+      "lang": "fr"
+    }
+  ],
   "content": [
     "Note the repetiton of the ‘<em>v</em>’ sounds in the stanza which contributes to the whirling, fluttering sensation described."
   ]

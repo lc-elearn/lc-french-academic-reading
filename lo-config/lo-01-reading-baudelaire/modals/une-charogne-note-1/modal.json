@@ -1,6 +1,14 @@
 {
-  "title": "Note 1: Rappelez-vous l'objet que nous vîmes, mon âme,",
+  "title": [
+    {
+      "text": "Note 1: "
+    },
+    {
+      "text": "Rappelez-vous l'objet que nous vîmes, mon âme,",
+      "lang": "fr"
+    }
+  ],
   "content": [
-    "The poem begins like a traditional love poem in which the speaker calls upon his beloved to remember a beautiful moment. Notice the ironic contrast of the term of endearment, ‘<em>mon âme</em>’ and ‘<em>ce beau matin d’été si doux</em>’ with the shock of the sight of the carcass presented in the third line."
+    "The poem begins like a traditional love poem in which the speaker calls upon his beloved to remember a beautiful moment. Notice the ironic contrast of the term of endearment, ‘<span lang=\"fr\"><em>mon âme</em></span>’ and ‘<span lang=\"fr\"><em>ce beau matin d’été si doux</em></span>’ with the shock of the sight of the carcass presented in the third line."
   ]
 }

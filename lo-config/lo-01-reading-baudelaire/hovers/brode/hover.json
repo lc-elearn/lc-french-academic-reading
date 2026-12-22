@@ -1,4 +1,9 @@
 {
-  "title": "brodé",
+  "title": [
+    {
+      "text": "brodé",
+      "lang": "fr"
+    }
+  ],
   "content": ["<em>woven</em>"]
 }

@@ -1,6 +1,14 @@
 {
-  "title": "Note 8: Une ébauche lente à venir",
+  "title": [
+    {
+      "text": "Note 8: "
+    },
+    {
+      "text": "Une ébauche lente à venir",
+      "lang": "fr"
+    }
+  ],
   "content": [
-    "In a poem focusing on a rotting corpse, this emphasis on the difference between the transient material forms and its recuperation through art and memory is significant. In what way can Baudelaire’s poem be seen as ‘<em>une ébauche lente à venir</em>’?"
+    "In a poem focusing on a rotting corpse, this emphasis on the difference between the transient material forms and its recuperation through art and memory is significant. In what way can Baudelaire’s poem be seen as ‘<span lang=\"fr\"><em>une ébauche lente à venir</em></span>’?"
   ]
 }

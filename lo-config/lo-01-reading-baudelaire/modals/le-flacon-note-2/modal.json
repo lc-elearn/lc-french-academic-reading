@@ -1,5 +1,13 @@
 {
-  "title": "Note 2: On dirait qu'ils pénètrent le verre.",
+  "title": [
+    {
+      "text": "Note 2: "
+    },
+    {
+      "text": "On dirait qu'ils pénètrent le verre.",
+      "lang": "fr"
+    }
+  ],
   "content": [
     "The structure of the poem is articulated around an extended comparison. After the first general statement,(1-2) which is expanded upon (3-20), it is followed by a more intimate reflection where the bottle is linked with the poet or his poetry and the scent with the poet’s love for the woman. The scent and the love recalled can stimulate in a way that is as powerful as the original experience."
   ]

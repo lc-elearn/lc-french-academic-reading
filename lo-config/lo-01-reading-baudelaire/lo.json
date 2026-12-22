@@ -14,21 +14,36 @@
     },
     {
       "id": "au-lecteur",
-      "label": "Au lecteur",
+      "label": [
+        {
+          "text": "Au lecteur",
+          "lang": "fr"
+        }
+      ],
       "navLabel": "Poem 1",
       "blocks": ["04-prose"],
       "exercises": ["01-radio-quiz"]
     },
     {
       "id": "une-charogne",
-      "label": "Une Charogne",
+      "label": [
+        {
+          "text": "Une Charogne",
+          "lang": "fr"
+        }
+      ],
       "navLabel": "Poem 2",
       "blocks": ["05-prose"],
       "exercises": ["02-radio-quiz"]
     },
     {
       "id": "le-flacon",
-      "label": "Le Flacon",
+      "label": [
+        {
+          "text": "Le Flacon",
+          "lang": "fr"
+        }
+      ],
       "navLabel": "Poem 3",
       "blocks": ["06-prose"],
       "exercises": ["03-radio-quiz"]
@@ -37,11 +52,6 @@
       "id": "extension",
       "label": "Extension",
       "blocks": ["07-prose"]
-    },
-    {
-      "id": "sources",
-      "label": "Sources",
-      "blocks": ["08-sources"]
     }
   ],
   "modals": [

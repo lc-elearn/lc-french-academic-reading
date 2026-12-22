@@ -1,5 +1,13 @@
 {
-  "title": "Note 7: Où, Lazare odorant déchirant son suaire,",
+  "title": [
+    {
+      "text": "Note 7: "
+    },
+    {
+      "text": "Où, Lazare odorant déchirant son suaire,",
+      "lang": "fr"
+    }
+  ],
   "content": [
     "His old ‘<em>rancid love</em>’ is likened to Lazarus rising from the dead (resurrected by Jesus). This bodily incarnation of his memory and feelings, combined with the religious connotations, gives the renewal of his feelings both a spiritual and an intensely corporeal dimension. The picture of the stinking Lazarus tearing of his shroud is both frightening and triumphant."
   ]

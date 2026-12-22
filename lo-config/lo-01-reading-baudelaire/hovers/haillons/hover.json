@@ -1,4 +1,9 @@
 {
-  "title": "haillons",
+  "title": [
+    {
+      "text": "haillons",
+      "lang": "fr"
+    }
+  ],
   "content": ["<em>rags</em>"]
 }

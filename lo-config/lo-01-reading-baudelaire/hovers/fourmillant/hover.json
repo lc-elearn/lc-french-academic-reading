@@ -1,4 +1,9 @@
 {
-  "title": "fourmillant",
+  "title": [
+    {
+      "text": "fourmillant",
+      "lang": "fr"
+    }
+  ],
   "content": ["<em>teeming</em>"]
 }

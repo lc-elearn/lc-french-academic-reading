@@ -1,4 +1,12 @@
 {
-  "title": "Note 3: Le soleil rayonnait ... cuire à point,",
+  "title": [
+    {
+      "text": "Note 3: "
+    },
+    {
+      "text": "Le soleil rayonnait ... cuire à point,",
+      "lang": "fr"
+    }
+  ],
   "content": ["Here the description of the flesh cooking like meat adds to the black humour."]
 }

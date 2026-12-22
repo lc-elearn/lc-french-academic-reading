@@ -1,4 +1,12 @@
 {
-  "title": "Note 11: aimable pestilence!",
-  "content": ["Compare this ending with that of <em>Une Charogne</em>."]
+  "title": [
+    {
+      "text": "Note 11: "
+    },
+    {
+      "text": "aimable pestilence!",
+      "lang": "fr"
+    }
+  ],
+  "content": ["Compare this ending with that of <span lang=\"fr\"><em>Une Charogne</em></span>."]
 }

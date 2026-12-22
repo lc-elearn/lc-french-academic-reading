@@ -1,6 +1,14 @@
 {
   "type": "radio-quiz",
-  "title": "Comprehension: Le Flacon",
+  "title": [
+    {
+      "text": "Comprehension: "
+    },
+    {
+      "text": "Le Flacon",
+      "lang": "fr"
+    }
+  ],
   "content": {
     "questions": [
       {
@@ -28,7 +36,7 @@
           "*Fluttering creature that has been cocooned and then to Lazarus coming out of his shroud.",
           "Fluttering butterfly and then a vampire."
         ],
-        "explanation": "Look again at: “Il la terrasse au bord d'un gouffre séculaire, … D'un vieil amour ranci, charmant et sépulcral.”"
+        "explanation": "Look again at: “Mille pensers dormaient, chrysalides funèbres, … D'un vieil amour ranci, charmant et sépulcral.”"
       },
       {
         "prompt": "The speaker then projects forward, describing himself as:",

@@ -1,6 +1,14 @@
 {
-  "title": "Note 13: Quoiqu'il ne pousse ni grands gestes ni grands cris,",
+  "title": [
+    {
+      "text": "Note 13: "
+    },
+    {
+      "text": "Quoiqu'il ne pousse ni grands gestes ni grands cris,",
+      "lang": "fr"
+    }
+  ],
   "content": [
-    "‘<em>Ennui</em>’ is presented as misleadingly passive since it is still capable of violence and desolation. What imagery does Baudelaire use for this?"
+    "‘<span lang=\"fr\"><em>Ennui</em></span>’ is presented as misleadingly passive since it is still capable of violence and desolation. What imagery does Baudelaire use for this?"
   ]
 }

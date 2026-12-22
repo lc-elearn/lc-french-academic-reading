@@ -1,4 +1,12 @@
 {
-  "title": "Note 2: nos",
+  "title": [
+    {
+      "text": "Note 2: "
+    },
+    {
+      "text": "nos",
+      "lang": "fr"
+    }
+  ],
   "content": ["The reader is intimately involved with these insistent first person plurals."]
 }

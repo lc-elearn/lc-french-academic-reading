@@ -1,4 +1,9 @@
 {
-  "title": "cailloux",
+  "title": [
+    {
+      "text": "cailloux",
+      "lang": "fr"
+    }
+  ],
   "content": ["<em>pebbles</em>"]
 }

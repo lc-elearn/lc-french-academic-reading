@@ -1,5 +1,13 @@
 {
-  "title": "Note 16: Tu le connais, lecteur, ..., — mon frère!",
+  "title": [
+    {
+      "text": "Note 16: "
+    },
+    {
+      "text": "Tu le connais, lecteur, ..., — mon frère!",
+      "lang": "fr"
+    }
+  ],
   "content": [
     "Probably the most famous lines of Les Fleurs du Mal. The reader’s fraternal conscience is called upon in this celebrated conclusion which invites us to read on, if we dare."
   ]

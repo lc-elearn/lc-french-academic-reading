@@ -1,4 +1,9 @@
 {
-  "title": "Une ébauche",
+  "title": [
+    {
+      "text": "Une ébauche",
+      "lang": "fr"
+    }
+  ],
   "content": ["<em>sketch</em>"]
 }

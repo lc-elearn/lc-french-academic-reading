@@ -1,4 +1,9 @@
 {
-  "title": "helminthes",
+  "title": [
+    {
+      "text": "helminthes",
+      "lang": "fr"
+    }
+  ],
   "content": ["<em>helminths</em> (parasitic worms)"]
 }

@@ -1,6 +1,14 @@
 {
-  "title": "Note 12: Cher poison ... la mort de mon coeur!",
+  "title": [
+    {
+      "text": "Note 12: "
+    },
+    {
+      "text": "Cher poison ... la mort de mon coeur!",
+      "lang": "fr"
+    }
+  ],
   "content": [
-    "Note the paradoxical images of the memory of the love within him, loveable ‘<em>pestilence</em>’ ; ‘<em>poison</em>’ made by the angels, causing both life and death simultaneously."
+    "Note the paradoxical images of the memory of the love within him, loveable ‘<span lang=\"fr\"><em>pestilence</em></span>’ ; ‘<span lang=\"fr\"><em>poison</em></span>’ made by the angels, causing both life and death simultaneously."
   ]
 }

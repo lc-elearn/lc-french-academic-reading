@@ -1,6 +1,14 @@
 {
   "type": "radio-quiz",
-  "title": "Comprehension: Une Charogne",
+  "title": [
+    {
+      "text": "Comprehension: "
+    },
+    {
+      "text": "Une Charogne",
+      "lang": "fr"
+    }
+  ],
   "content": {
     "questions": [
       {

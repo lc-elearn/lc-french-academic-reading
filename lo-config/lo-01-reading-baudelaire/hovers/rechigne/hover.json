@@ -1,4 +1,9 @@
 {
-  "title": "rechigne, rechigner",
+  "title": [
+    {
+      "text": "rechigne, rechigner",
+      "lang": "fr"
+    }
+  ],
   "content": ["<em>to creak</em>"]
 }

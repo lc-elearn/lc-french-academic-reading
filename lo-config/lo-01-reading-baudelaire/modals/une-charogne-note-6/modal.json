@@ -1,4 +1,12 @@
 {
-  "title": "Note 6: On eût dit que le corps, ... Vivait en se multipliant.",
+  "title": [
+    {
+      "text": "Note 6: "
+    },
+    {
+      "text": "On eût dit que le corps, ... Vivait en se multipliant.",
+      "lang": "fr"
+    }
+  ],
   "content": ["In its putrefaction the body has a kind of life to it, it is fertile with decay."]
 }
